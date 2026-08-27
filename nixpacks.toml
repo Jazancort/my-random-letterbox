@@ -1,6 +1,15 @@
+[phases.setup]
+nixPkgs = ["python312", "nodejs_20", "npm-10_x"]
+
+[phases.install]
+cmds = [
+  "pip install -r requirements.txt",
+  "cd frontend && npm ci && cd .."
+]
+
 [phases.build]
 cmds = [
-  "cd frontend && npm ci && npm run build && cd .."
+  "cd frontend && npm run build && cd .."
 ]
 
 [start]
