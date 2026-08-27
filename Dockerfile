@@ -8,6 +8,7 @@ RUN npm run build
 
 FROM python:3.12-slim
 
+ARG CACHEBUST=1
 WORKDIR /app
 
 COPY requirements.txt .
