@@ -1,0 +1,2 @@
+# Diretório para o banco SQLite
+# Em produção o arquivo movies.db é criado aqui (ou no volume configurado via DB_PATH)

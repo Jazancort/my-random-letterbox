@@ -1,0 +1,666 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   shadcn/ui Design Tokens - Letterboxd Theme
+   ======================================== */
+:root {
+  --radius: 0.5rem;
+  
+  /* Dark theme - Letterboxd inspired */
+  --background: oklch(0.18 0.02 240);      /* #14181c */
+  --foreground: oklch(0.96 0.01 240);      /* #99aabb → mais claro */
+  
+  --card: oklch(0.22 0.02 240);            /* #1c2228 */
+  --card-foreground: oklch(0.96 0.01 240);
+  
+  --popover: oklch(0.22 0.02 240);
+  --popover-foreground: oklch(0.96 0.01 240);
+  
+  --primary: oklch(0.65 0.17 145);         /* #00e054 - verde Letterboxd */
+  --primary-foreground: oklch(0.15 0.02 240);
+  
+  --secondary: oklch(0.26 0.02 240);       /* #242c34 */
+  --secondary-foreground: oklch(0.85 0.02 240);
+  
+  --muted: oklch(0.26 0.02 240);
+  --muted-foreground: oklch(0.55 0.02 240); /* #678 */
+  
+  --accent: oklch(0.70 0.18 50);           /* #ff8000 - laranja Letterboxd */
+  --accent-foreground: oklch(0.15 0.02 240);
+  
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: oklch(0.30 0.02 240);          /* #2c3440 */
+  --input: oklch(0.30 0.02 240);
+  --ring: oklch(0.65 0.17 145);
+  
+  /* Custom tokens - Letterboxd palette */
+  --bg: #14181c;
+  --bg-elevated: #1c2228;
+  --surface-0: #14181c;
+  --surface-1: #1c2228;
+  --surface-2: #242c34;
+  --surface-3: #2c3440;
+  --text-primary: #ffffff;
+  --text-secondary: #99aabb;
+  --text-muted: #678;
+  --accent-green: #00e054;
+  --accent-green-hover: #00ff5e;
+  --accent-orange: #ff8000;
+  --accent-blue: #40bcf4;
+  --accent-muted: rgba(0, 224, 84, 0.15);
+  --success: #00e054;
+  --error: #e54b4b;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 40px rgba(0, 224, 84, 0.15);
+  
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Light theme - Letterboxd light inspired */
+.light {
+  --background: oklch(0.97 0.005 240);     /* off-white com tom azulado */
+  --foreground: oklch(0.20 0.02 240);      /* #14181c */
+  
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.02 240);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.02 240);
+  
+  --primary: oklch(0.55 0.17 145);         /* verde mais escuro para contraste */
+  --primary-foreground: oklch(1 0 0);
+  
+  --secondary: oklch(0.94 0.01 240);
+  --secondary-foreground: oklch(0.25 0.02 240);
+  
+  --muted: oklch(0.94 0.01 240);
+  --muted-foreground: oklch(0.45 0.02 240);
+  
+  --accent: oklch(0.60 0.18 50);           /* laranja */
+  --accent-foreground: oklch(1 0 0);
+  
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  
+  --border: oklch(0.88 0.01 240);
+  --input: oklch(0.88 0.01 240);
+  --ring: oklch(0.55 0.17 145);
+  
+  --bg: #f4f5f7;
+  --bg-elevated: #ffffff;
+  --surface-0: #f4f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #e8eaed;
+  --surface-3: #d3d8de;
+  --text-primary: #14181c;
+  --text-secondary: #456;
+  --text-muted: #789;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 40px rgba(0, 180, 70, 0.1);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: all 0.2s var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.nav-link-active {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.nav-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.nav-link-active .nav-badge {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ========================================
+   Page Layout
+   ======================================== */
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  color: var(--foreground);
+}
+
+.page-subtitle {
+  font-size: 15px;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 16px;
+  }
+  
+  .page-title {
+    font-size: 22px;
+  }
+  
+  .page-subtitle {
+    font-size: 14px;
+  }
+}
+
+/* ========================================
+   Movie Grid - Responsive
+   ======================================== */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  
+  .movie-card-info {
+    padding: 8px 0 0;
+  }
+  
+  .movie-card-title {
+    font-size: 12px;
+  }
+  
+  .movie-card-meta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ========================================
+   Movie Card
+   ======================================== */
+.movie-card {
+  position: relative;
+  cursor: pointer;
+  animation: fadeInUp 0.4s var(--ease-out) both;
+}
+
+.movie-card-poster {
+  position: relative;
+  aspect-ratio: 2/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--muted);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s var(--ease-out);
+}
+
+.movie-card:hover .movie-card-poster {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+}
+
+.movie-card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.movie-card:hover .movie-card-poster img {
+  transform: scale(1.05);
+}
+
+.movie-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.movie-card:hover .movie-card-overlay {
+  opacity: 1;
+}
+
+.movie-card-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--primary);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.3s var(--ease-out);
+}
+
+.movie-card:hover .movie-card-rating {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.movie-card-info {
+  padding: 12px 2px 0;
+}
+
+.movie-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--foreground);
+  margin: 0 0 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-card-meta {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* ========================================
+   Movie Card Skeleton
+   ======================================== */
+.movie-card-skeleton {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.movie-card-skeleton-poster {
+  aspect-ratio: 2/3;
+  background: var(--muted);
+  border-radius: var(--radius);
+}
+
+.movie-card-skeleton-title {
+  height: 16px;
+  width: 80%;
+  margin-top: 12px;
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.movie-card-skeleton-year {
+  height: 14px;
+  width: 40%;
+  margin-top: 6px;
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-state-icon {
+  display: block;
+  font-size: 64px;
+  margin-bottom: 24px;
+  opacity: 0.6;
+}
+
+.empty-state-text {
+  font-size: 16px;
+  color: var(--muted-foreground);
+  max-width: 300px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Pick Button
+   ======================================== */
+.pick-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-amber-hover) 100%);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-out);
+}
+
+.pick-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(245, 158, 11, 0.4);
+}
+
+.pick-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pick-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pick-button-glow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-amber-hover) 100%);
+  border-radius: inherit;
+  filter: blur(16px);
+  opacity: 0.4;
+  z-index: -1;
+  transition: opacity 0.3s;
+}
+
+.pick-button:hover:not(:disabled) .pick-button-glow {
+  opacity: 0.6;
+}
+
+.pick-button-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   Modal - Responsive
+   ======================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.2s var(--ease-out);
+}
+
+.modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  max-height: calc(100vh - 32px);
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  overflow-y: auto;
+  animation: slideUp 0.3s var(--ease-out);
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 640px) {
+  .modal-container {
+    padding: 0;
+    align-items: flex-end;
+  }
+  
+  .modal-content {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+    animation: slideUpMobile 0.3s var(--ease-out);
+  }
+}
+
+@keyframes slideUpMobile {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+.light .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.05),
+    transparent
+  );
+}
+
+@keyframes slot-spin-mobile {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(var(--slot-end-mobile, -1400px)); }
+}
+
+@keyframes slot-spin-desktop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(var(--slot-end-desktop, -2240px)); }
+}
+
+.slot-reel {
+  animation: slot-spin-mobile 1.5s cubic-bezier(0.2, 0, 0.1, 1) forwards;
+}
+
+@media (min-width: 640px) {
+  .slot-reel {
+    animation: slot-spin-desktop 1.5s cubic-bezier(0.2, 0, 0.1, 1) forwards;
+  }
+}
+
+/* Slot item height matches container */
+.slot-container .slot-item {
+  height: 100%;
+}
+
+/* ========================================
+   Poster Aspect Ratio
+   ======================================== */
+.poster-aspect {
+  aspect-ratio: 2/3;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}

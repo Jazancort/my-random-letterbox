@@ -1,0 +1,33 @@
+# Dados locais (banco fica no volume do Railway em produção)
+data/*.db
+data/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# Ambientes virtuais
+.venv/
+venv/
+ENV/
+
+# Frontend build
+frontend/dist/
+frontend/node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Scripts locais
+*.bat
+start.ps1
