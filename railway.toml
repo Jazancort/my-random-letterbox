@@ -3,6 +3,4 @@ builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
-healthcheckPath = "/api/stats"
-healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"
